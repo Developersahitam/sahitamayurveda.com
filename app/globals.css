@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Heritage Warm palette */
+  --color-bone: #E4DBCA;
+  --color-deep-brown: #190E09;
+  --color-olive: #344B33;
+  --color-wood: #52341D;
+  --color-terracotta: #AC4F24;
+  --color-taupe: #614D3B;
+  --color-gold: #B8936B;
+  --color-beige: #D0BFA3;
+  --color-lotus: #D59FB4;
+  --color-forest: #012A24;
+  --color-bark: #292C18;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bone);
+  color: var(--color-deep-brown);
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar — heritage feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E4DBCA;
+}
+::-webkit-scrollbar-thumb {
+  background: #344B33;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52341D;
+}
+
+/* ============================================
+   Typography Hierarchy — Cormorant Garamond
+   ============================================ */
+
+.font-display-h1 {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(2.5rem, 6vw, 4rem); /* 40px to 64px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.font-display-h2 {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(2rem, 4.5vw, 2.5rem); /* 32px to 40px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.font-display-h3 {
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ============================================
+   Typography Hierarchy — DM Sans (Content)
+   ============================================ */
+
+.font-subtitle {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem); /* 18px to 24px */
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.font-body {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.46;
+}
+
+.font-body-bold {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.font-small {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.font-eyebrow {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   Typography — Manrope (Actions / Interaction)
+   ============================================ */
+
+.btn-manrope-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.btn-manrope {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.btn-manrope-sm {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nav-link-manrope {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ============================================
+   Accessible focus ring
+   ============================================ */
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-bone;
+}
+
+/* Dosha quiz question headline: open the Cormorant leading a touch and balance
+   the wrap so a two- or three-line question reads as composed, not cramped. */
+.quiz-question {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* ============================================
+   Section alternation backgrounds
+   ============================================ */
+
+.bg-section-bone {
+  background-color: #E4DBCA;
+}
+
+.bg-section-beige {
+  background-color: #D0BFA3;
+}
+
+.bg-section-olive {
+  background-color: #344B33;
+}
+
+/* Dark section typography defaults */
+.section-dark {
+  background-color: #344B33;
+  color: #E4DBCA;
+}
+
+.section-dark h2,
+.section-dark h3 {
+  color: #E4DBCA;
+}
+
+.section-dark p {
+  color: #D0BFA3;
+}
+
+/* Retreat Background Image hook */
+.bg-retreat {
+  background-color: #344B33;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
