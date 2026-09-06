@@ -10,9 +10,9 @@ import Link from "next/link";
 const navLinks = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
-  { label: "Clinic", href: "/clinic" },
   { label: "Treatments", href: "/treatments" },
   { label: "Retreat", href: "/retreat" },
+  { label: "Clinic", href: "/clinic" },
   { label: "Contact", href: "/#contact" },
 ];
 

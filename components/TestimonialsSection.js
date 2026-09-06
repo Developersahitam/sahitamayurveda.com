@@ -20,8 +20,8 @@ const testimonials = [
   {
     id: "test-3",
     quote:
-      "I had an excellent experience. The Panchakarma therapy was performed professionally, and the therapists were skilled, caring, and attentive throughout the sessions.",
-    name: "Manjunath Hebbar",
+      "Excellent experience at Sahitam Ayurveda Hospital! Dr. Jishnu and Dr. Poorna are highly knowledgeable, caring, and approachable. The treatment was personalised, and the yoga classes were peaceful and very effective.",
+    name: "Shreyas Jadhav",
     location: "Google Review",
   },
 ];
