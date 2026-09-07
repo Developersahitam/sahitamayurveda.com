@@ -1,11 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import DoshaQuizSection from "@/components/DoshaQuizSection";
 
-export const metadata = {
-  title: "Know Your Dosha | Sahitam Healthcare & Wellness",
+export const metadata = pageMetadata({
+  title: "Know Your Dosha — Ayurvedic Body-Type Quiz | Sa-Hitam Ayurveda",
   description:
-    "A short self-assessment to discover your natural Ayurvedic constitution — Vata, Pitta, or Kapha.",
-};
+    "A short Ayurvedic self-assessment from Sa-Hitam Ayurveda to discover your natural constitution — Vata, Pitta, or Kapha.",
+  path: "/quiz",
+});
 
 export default function QuizPage() {
   return (

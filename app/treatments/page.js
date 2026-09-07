@@ -1,10 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 
 // Real treatment menu. Images are still placeholders. No pricing yet — do not
 // add any until the client confirms final numbers. Rows render grouped by
-// `category`, in array order, and the roman numeral index counts across the
-// whole list. `includes` / `duration` may be null — the sub-block is omitted
-// entirely in that case (see TreatmentRow).
+// `category`, in array order. `includes` / `duration` may be null — the
+// sub-block is omitted entirely in that case (see TreatmentRow).
 const treatments = [
   {
     category: "Signature Ayurvedic Therapies",
@@ -193,43 +193,16 @@ const treatments = [
   },
 ];
 
-function toRoman(num) {
-  const map = [
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let out = "";
-  for (const [value, symbol] of map) {
-    while (num >= value) {
-      out += symbol;
-      num -= value;
-    }
-  }
-  return out;
-}
-
-export const metadata = {
-  title: "Treatment Menu | Sahitam Healthcare & Wellness",
+export const metadata = pageMetadata({
+  title: "Ayurvedic Treatment Menu | Sa-Hitam Ayurveda",
   description:
-    "The full library of classical Ayurvedic therapies offered at Sahitam, grouped by focus.",
-};
+    "The full library of classical Ayurvedic therapies at Sa-Hitam Ayurveda — Abhyanga, Shirodhara, Udvartana, and personalised Panchakarma-based wellness programmes, grouped by focus.",
+  path: "/treatments",
+});
 
-function TreatmentRow({ treatment, index }) {
+function TreatmentRow({ treatment }) {
   return (
     <article className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-start gap-x-8 gap-y-6">
-      {/* Tablet/desktop: roman numeral in its own fixed-width column, top-aligned
-          with the image. On mobile the index moves inline into the heading. */}
-      <div className="hidden md:block md:w-12 lg:w-16 shrink-0 font-serif text-4xl lg:text-5xl leading-none text-deep-brown">
-        {toRoman(index)}
-      </div>
-
       {/*
         Mobile: name + sanskrit name, then the image, then description + sub-box —
         one column, matching the desktop text order but with the image dropped
@@ -240,8 +213,6 @@ function TreatmentRow({ treatment, index }) {
         {/* Name + sanskrit name */}
         <div className="md:col-start-2 md:row-start-1 flex flex-col">
           <h3 className="font-sans font-bold text-2xl md:text-xl text-deep-brown leading-snug">
-            {/* Mobile only: index sits inline before the name, e.g. "1) …". */}
-            <span className="md:hidden">{index}){" "}</span>
             {treatment.name}
           </h3>
           <p className="font-sans italic text-sm text-wood mt-1">
@@ -332,10 +303,6 @@ export default function TreatmentsPage() {
     group.items.push(t);
   });
 
-  // 1-based index per treatment, counted across the whole list. Rendered as a
-  // roman numeral on tablet/desktop and as "{n})" inline with the name on mobile.
-  const indexByRef = new Map(treatments.map((t, i) => [t, i + 1]));
-
   return (
     <div className="min-h-screen bg-bone text-deep-brown">
       <Navbar solid />
@@ -364,7 +331,7 @@ export default function TreatmentsPage() {
                       {i > 0 && (
                         <hr className="my-10 md:my-12 border-0 border-t border-taupe/20" />
                       )}
-                      <TreatmentRow treatment={t} index={indexByRef.get(t)} />
+                      <TreatmentRow treatment={t} />
                     </div>
                   ))}
                 </div>

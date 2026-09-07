@@ -1,14 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import EditorialSplit from "@/components/EditorialSplit";
 import RetreatSection from "@/components/RetreatSection";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Retreat | Sahitam Healthcare & Wellness",
+export const metadata = pageMetadata({
+  title: "Ayurvedic Retreat | Sa-Hitam Ayurveda",
   description:
-    "An immersive, physician-guided Ayurvedic retreat from Sahitam — in development. Join the private preview list for reservation updates.",
-};
+    "An immersive, physician-guided Ayurvedic retreat from Sa-Hitam Ayurveda — currently in development. Join the private preview list for reservation updates.",
+  path: "/retreat",
+});
 
 export default function RetreatPage() {
   return (

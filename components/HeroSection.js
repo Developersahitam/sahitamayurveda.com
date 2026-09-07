@@ -14,12 +14,17 @@ export default function HeroSection() {
         src="/images/home-hero.png"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-[65%_50%] md:object-center pointer-events-none brightness-[1.08] contrast-[1.03] md:brightness-100 md:contrast-100"
+        className="absolute inset-0 h-full w-full object-cover object-[65%_50%] md:object-center pointer-events-none brightness-[0.96] contrast-[1.03] md:brightness-100 md:contrast-100"
       />
-      {/* Legibility scrim — darker on the left where the copy sits. Mobile uses a
-          lighter, Wood-warm gradient so the candlelight and oil tones read
-          through; desktop keeps the deeper deep-brown scrim. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-deep-brown/60 via-wood/30 to-wood/10 md:from-deep-brown/80 md:via-deep-brown/55 md:to-deep-brown/20" />
+      {/* Legibility scrim — darker on the left where the copy sits. Mobile keeps a
+          Wood-warm gradient so the candlelight and oil tones still read through,
+          but at a heavier opacity because the image is bright on a narrow
+          viewport; desktop keeps its own deeper deep-brown scrim untouched. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-deep-brown/85 via-wood/60 to-wood/30 md:from-deep-brown/80 md:via-deep-brown/55 md:to-deep-brown/20" />
+      {/* Mobile-only top-down darkening — the headline sits near the top on
+          narrow screens (items-start), so this reinforces the left gradient
+          right where the text is. Removed at md+. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-deep-brown/45 via-transparent to-transparent md:hidden" />
 
       {/* Content — Figma: pt-110 pb-70 px-64 */}
       <div className="relative z-10 h-full max-w-editorial mx-auto flex items-start md:items-center px-5 md:px-16 pt-28 pb-16 md:pt-[110px] md:pb-[70px]">

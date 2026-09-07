@@ -1,6 +1,7 @@
 import { Cormorant_Garamond, DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/lib/seo";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -26,22 +27,55 @@ const manrope = Manrope({
 });
 
 export const metadata = {
-  title: "Sahitam Healthcare & Wellness | Heritage Ayurvedic Healing & Consultation",
+  metadataBase: new URL(SITE_URL),
+  // `default` is used by any route without its own title; `template` wraps the
+  // short titles the sub-pages set (e.g. "The Clinic" -> "The Clinic | Sa-Hitam Ayurveda").
+  title: {
+    default: "Sa-Hitam Ayurveda | Ayurvedic Healthcare & Wellness Clinic",
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "Experience bespoke Ayurvedic care, traditional Panchakarma treatments, and personalized wellness consultations at Sahitam Healthcare & Wellness LLP.",
+    "Sa-Hitam Ayurveda is a hereditary Ayurvedic clinic offering classical diagnosis through Nadi Pariksha, physician-guided Panchakarma, bespoke therapies, and personalised Dosha-based wellness consultations.",
+  applicationName: SITE_NAME,
+  authors: [{ name: "Sahitam Healthcare & Wellness LLP" }],
   keywords: [
+    "Sa-Hitam Ayurveda",
     "Ayurveda",
-    "Sahitam Healthcare",
-    "Dosha Quiz",
-    "Panchakarma",
+    "Ayurvedic clinic",
     "Ayurvedic Consultation",
+    "Panchakarma",
+    "Nadi Pariksha",
+    "Dosha Quiz",
     "Vata Pitta Kapha",
     "Holistic Wellness",
   ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  verification: {
+    google: "LdTSR8rQNb0LdYpMFiaGtJy1VW4qPdCLgb5iLLLKH4U",
+  },
   openGraph: {
-    title: "Sahitam Healthcare & Wellness",
-    description: "Heritage Ayurvedic healthcare, doctor consultations, and personalized Dosha assessments.",
     type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    url: SITE_URL,
+    title: "Sa-Hitam Ayurveda | Ayurvedic Healthcare & Wellness Clinic",
+    description:
+      "Hereditary Ayurvedic care — classical diagnosis, physician-guided Panchakarma, and personalised Dosha-based wellness consultations.",
+    images: [
+      { url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sa-Hitam Ayurveda | Ayurvedic Healthcare & Wellness",
+    description:
+      "Hereditary Ayurvedic care — classical diagnosis, Panchakarma, and personalised wellness consultations.",
+    images: [OG_IMAGE],
   },
 };
 

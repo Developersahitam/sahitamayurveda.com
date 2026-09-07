@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import SplitHero from "@/components/SplitHero";
 import EditorialSplit from "@/components/EditorialSplit";
@@ -5,11 +6,12 @@ import PillarRow from "@/components/PillarRow";
 import CorporateEnquiryForm from "@/components/CorporateEnquiryForm";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "Corporate Wellness | Sahitam Healthcare & Wellness",
+export const metadata = pageMetadata({
+  title: "Corporate Ayurvedic Wellness | Sa-Hitam Ayurveda",
   description:
-    "Ayurvedic wellness programmes for teams — on-site wellness days, executive stress programmes, and corporate retreat packages from Sahitam.",
-};
+    "Ayurvedic wellness programmes for teams from Sa-Hitam Ayurveda — on-site wellness days, executive stress programmes, and corporate retreat packages, built by the same Vaidyas who run the clinic.",
+  path: "/corporate",
+});
 
 // The three offerings mirror the "Interested In" options on the enquiry form.
 const offerings = [

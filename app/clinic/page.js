@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import SplitHero from "@/components/SplitHero";
 import EditorialSplit from "@/components/EditorialSplit";
@@ -7,11 +8,12 @@ import PhotoGallery from "@/components/PhotoGallery";
 import ClinicEventsSection from "@/components/ClinicEventsSection";
 import Footer from "@/components/Footer";
 
-export const metadata = {
-  title: "The Clinic | Sahitam Healthcare & Wellness",
+export const metadata = pageMetadata({
+  title: "The Ayurvedic Clinic | Sa-Hitam Ayurveda",
   description:
-    "Sahitam's Ayurvedic clinic — classical diagnosis through Nadi Pariksha, hereditary practice, and physician-supervised Panchakarma.",
-};
+    "Inside the Sa-Hitam Ayurveda clinic — classical Ayurvedic diagnosis through Nadi Pariksha, hereditary practice, tailored Prakriti-specific protocols, and physician-supervised Panchakarma.",
+  path: "/clinic",
+});
 
 // The same three pillars carried on the homepage, so the two stay aligned.
 const practices = [

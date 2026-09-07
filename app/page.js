@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -8,6 +9,13 @@ import DoshaCtaSection from "@/components/DoshaCtaSection";
 import RetreatComingSoonSection from "@/components/RetreatComingSoonSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+
+export const metadata = pageMetadata({
+  title: "Sa-Hitam Ayurveda | Ayurvedic Healthcare & Wellness Clinic",
+  description:
+    "Sa-Hitam Ayurveda is a hereditary Ayurvedic clinic — classical diagnosis through Nadi Pariksha, physician-guided Panchakarma, bespoke therapies, and personalised Dosha-based wellness consultations.",
+  path: "/",
+});
 
 export default function Home() {
   return (
