@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
     >
       <body className="bg-bone text-deep-brown font-sans antialiased selection:bg-lotus selection:text-deep-brown min-h-screen">
         {children}
+        <Toaster />
       </body>
     </html>
   );

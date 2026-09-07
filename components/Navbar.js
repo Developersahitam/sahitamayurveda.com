@@ -13,6 +13,7 @@ const navLinks = [
   { label: "Treatments", href: "/treatments" },
   { label: "Retreat", href: "/retreat" },
   { label: "Clinic", href: "/clinic" },
+  { label: "Corporate", href: "/corporate" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -45,21 +46,21 @@ export default function Navbar({ solid = false }) {
     >
       {/* Figma: px-48 py-24 desktop */}
       <div className="max-w-editorial mx-auto px-5 md:px-12 lg:px-16">
-        <div className="flex items-center justify-between py-4 md:py-6">
+        <div className="flex items-center justify-between gap-x-4 py-4 md:py-6">
           {/* Brand wordmark */}
           <a
             href="/#home"
             aria-label="Sahitam Healthcare & Wellness — home"
-            className={`font-serif font-bold text-2xl md:text-[28px] leading-none tracking-tightest transition-colors focus-ring rounded ${
+            className={`font-serif font-bold text-xl md:text-2xl xl:text-[26px] leading-none tracking-tightest whitespace-nowrap transition-colors focus-ring rounded ${
               onLight ? "text-deep-brown" : "text-bone"
             }`}
           >
-            SA-HITAM
+            SA-HITAM AYURVEDA
           </a>
 
           {/* Desktop links */}
           <nav
-            className="hidden lg:flex items-center gap-6 xl:gap-9"
+            className="hidden xl:flex items-center gap-4 2xl:gap-7"
             aria-label="Primary"
           >
             {navLinks.map((link) => (
@@ -80,13 +81,13 @@ export default function Navbar({ solid = false }) {
           {/* Desktop CTA — routes to the dedicated Dosha quiz */}
           <Link
             href="/quiz"
-            className="hidden lg:inline-flex items-center bg-deep-brown text-bone font-manrope font-bold text-sm px-5 py-3 rounded-[12px] hover:bg-deep-brown/90 focus-ring transition-transform active:scale-[0.98]"
+            className="hidden xl:inline-flex items-center whitespace-nowrap bg-deep-brown text-bone font-manrope font-bold text-[13px] 2xl:text-sm px-4 2xl:px-5 py-3 rounded-[12px] hover:bg-deep-brown/90 focus-ring transition-transform active:scale-[0.98]"
           >
-            KNOW YOUR DOSHA
+            DISCOVER YOUR BODY TYPE
           </Link>
 
           {/* Mobile controls */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             {/* Compact Dosha CTA — hidden below md so the mobile nav view carries
                 no Dosha CTA site-wide; visible on tablet (md–lg). */}
             <Link
@@ -118,7 +119,7 @@ export default function Navbar({ solid = false }) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden pb-6 pt-2 border-t border-wood/15 bg-bone animate-fadeIn -mx-5 px-5">
+          <div className="xl:hidden pb-6 pt-2 border-t border-wood/15 bg-bone animate-fadeIn -mx-5 px-5">
             <nav className="flex flex-col" aria-label="Mobile">
               {navLinks.map((link) => (
                 <a
@@ -136,7 +137,7 @@ export default function Navbar({ solid = false }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 hidden md:block text-center bg-deep-brown text-bone font-manrope font-bold text-sm py-3 rounded-[12px]"
               >
-                KNOW YOUR DOSHA
+                DISCOVER YOUR BODY TYPE
               </Link>
             </nav>
           </div>

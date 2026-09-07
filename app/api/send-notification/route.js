@@ -39,6 +39,25 @@ function buildEmail(type, data) {
         text: `Email: ${data.email || "-"}`,
       };
 
+    case "corporate":
+      return {
+        subject: "New Corporate Wellness Enquiry",
+        text: [
+          `Company: ${data.companyName || "-"}`,
+          `Contact: ${data.contactName || "-"}`,
+          data.designation ? `Designation: ${data.designation}` : null,
+          `Email: ${data.email || "-"}`,
+          `Phone: ${data.phone || "-"}`,
+          data.teamSize ? `Team size: ${data.teamSize}` : null,
+          data.interest ? `Interested in: ${data.interest}` : null,
+          "",
+          "Message:",
+          data.message || "-",
+        ]
+          .filter((line) => line !== null)
+          .join("\n"),
+      };
+
     default:
       return null;
   }

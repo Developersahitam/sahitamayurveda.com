@@ -17,12 +17,19 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 export default function SplitHero({
   eyebrow,
   title,
-  subtitle,
+  subtitle, // string, or string[] for multiple paragraphs
   primaryCta, // { label, href }
   secondaryCta, // { label, href }
   image,
   imageAlt = "",
+  imageLabel = "Clinic photo to come", // placeholder caption until `image` is set
 }) {
+  const paragraphs = Array.isArray(subtitle)
+    ? subtitle.filter(Boolean)
+    : subtitle
+    ? [subtitle]
+    : [];
+
   return (
     <section className="w-full bg-bone">
       <div className="max-w-editorial mx-auto px-5 md:px-16 pt-28 md:pt-36 pb-16 md:pb-24">
@@ -44,8 +51,14 @@ export default function SplitHero({
               {title}
             </h1>
 
-            {subtitle && (
-              <p className="font-body text-taupe mt-5 sm:mt-6 max-w-[46ch]">{subtitle}</p>
+            {paragraphs.length > 0 && (
+              <div className="mt-5 sm:mt-6 flex flex-col gap-4 max-w-[46ch]">
+                {paragraphs.map((p, i) => (
+                  <p key={i} className="font-body text-taupe">
+                    {p}
+                  </p>
+                ))}
+              </div>
             )}
 
             {(primaryCta || secondaryCta) && (
@@ -87,7 +100,7 @@ export default function SplitHero({
             ) : (
               <PlaceholderImage
                 aspectRatio="3:4"
-                label="Clinic photo to come"
+                label={imageLabel}
                 textureTheme="sanctuary"
                 className="!aspect-[3/2] sm:!aspect-[16/10] lg:!aspect-[3/4]"
               />

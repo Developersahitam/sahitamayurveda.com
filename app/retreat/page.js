@@ -18,7 +18,7 @@ export default function RetreatPage() {
       <main className="flex-1">
         {/* §1 — Hero */}
         <PageHero
-          image="/images/hero-bg.png"
+          image="/images/retreat-hero.jpg"
           eyebrow="Coming Soon"
           title="SAHITAM AYURVEDIC RETREAT"
           subtitle="A dedicated place to heal, not just visit."

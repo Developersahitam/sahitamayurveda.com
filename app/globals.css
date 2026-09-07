@@ -205,3 +205,39 @@ html {
   background-position: center;
   position: relative;
 }
+
+/* ============================================
+   shadcn/ui tokens — mapped to the Heritage Warm palette
+   (olive primary, beige borders, ivory surfaces) rather
+   than shadcn's default neutral greys.
+   ============================================ */
+@layer base {
+  :root {
+    --background: 60 100% 94%;        /* ivory  #FFFFE3 */
+    --foreground: 19 47% 7%;          /* deep-brown #190E09 */
+    --card: 60 100% 94%;
+    --card-foreground: 19 47% 7%;
+    --popover: 60 100% 94%;
+    --popover-foreground: 19 47% 7%;
+    --primary: 117 19% 25%;          /* olive  #344B33 */
+    --primary-foreground: 60 100% 94%;
+    --secondary: 39 33% 84%;         /* bone   #E4DBCA */
+    --secondary-foreground: 19 47% 7%;
+    --muted: 39 33% 84%;
+    --muted-foreground: 29 24% 31%;  /* taupe  #614D3B */
+    --accent: 39 33% 84%;
+    --accent-foreground: 19 47% 7%;
+    --destructive: 0 72% 40%;
+    --destructive-foreground: 60 100% 94%;
+    --border: 37 32% 73%;            /* beige  #D0BFA3 */
+    --input: 37 32% 73%;
+    --ring: 117 19% 25%;            /* olive focus ring */
+    --radius: 0.5rem;               /* 8px — matches rounded-brand */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}

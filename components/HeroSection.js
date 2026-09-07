@@ -46,7 +46,7 @@ export default function HeroSection() {
               href="/quiz"
               className="inline-flex items-center justify-center border border-bone/50 text-bone font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-bone/10 hover:border-bone focus-ring transition-colors"
             >
-              Know Your Dosha
+              Discover Your Body Type
             </Link>
           </div>
         </div>

@@ -4,6 +4,7 @@ import EditorialSplit from "@/components/EditorialSplit";
 import PillarRow from "@/components/PillarRow";
 import DoctorsSection from "@/components/DoctorsSection";
 import PhotoGallery from "@/components/PhotoGallery";
+import ClinicEventsSection from "@/components/ClinicEventsSection";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -32,10 +33,12 @@ const practices = [
 ];
 
 const clinicImages = [
-  { caption: "The clinic entrance" },
-  { caption: "A consultation room" },
-  { caption: "A treatment room" },
-  { caption: "The dispensary" },
+  { src: "/images/clinic/clinic-exterior.jpg", caption: "The clinic exterior" },
+  { src: "/images/clinic/clinic-interior.jpg", caption: "Inside the clinic" },
+  {
+    src: "/images/clinic/clinic-treatment-room.jpg",
+    caption: "A treatment room",
+  },
 ];
 
 export default function ClinicPage() {
@@ -47,10 +50,12 @@ export default function ClinicPage() {
       <main className="flex-1">
         {/* §1 — Hero (two-column split: copy left, portrait image right) */}
         <SplitHero
+          image="/images/clinic/clinic-hero.jpg"
+          imageAlt="The Sahitam Ayurvedic clinic"
           title="Where Ayurveda Meets Everyday Care"
           subtitle="A working Ayurvedic clinic rooted in hereditary practice — classical diagnosis, tailored protocols, and unhurried physician attention."
           primaryCta={{ label: "Book Consultation", href: "/#contact" }}
-          secondaryCta={{ label: "Know Your Dosha", href: "/quiz" }}
+          secondaryCta={{ label: "Discover Your Body Type", href: "/quiz" }}
         />
 
         {/* §2 — Vision / philosophy */}
@@ -80,12 +85,15 @@ export default function ClinicPage() {
         <PhotoGallery
           eyebrow="The Space"
           heading="Inside the clinic"
-          intro="Placeholder images for now — real photography of the space will replace these."
+          intro="A few views of the clinic — the exterior, the consulting space, and a treatment room."
           images={clinicImages}
         />
+
+        {/* §6 — Weekly events at the clinic */}
+        <ClinicEventsSection />
       </main>
 
-      {/* §6 — Footer */}
+      {/* §7 — Footer */}
       <Footer />
     </div>
   );
