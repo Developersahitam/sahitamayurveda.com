@@ -138,7 +138,7 @@ const treatments = [
       "Strengthens immunity",
       "Enhances overall well-being",
     ],
-    image: "/images/treatments/gut-reset.jpg",
+    image: "/images/treatments/gut-reset.png",
   },
   {
     category: "Personalised Wellness Programs",

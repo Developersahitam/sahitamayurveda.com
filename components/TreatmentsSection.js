@@ -4,11 +4,11 @@ const treatments = [
     title: "Classical Panchakarma",
     description:
       "The gold-standard five-fold Ayurvedic cleansing protocol. Gently eliminates deep-seated toxins (Ama), restores metabolic Agni, and rebalances vitiated doshas through sequential clinical purification.",
-    image: "/images/treatment.png",
+    image: "/images/homepage-treatment-1.jpg",
   },
   {
     id: "abhyanga",
-    title: "Abhyanga & Swedana",
+    title: "Abhyanga Massage & Swedana",
     description:
       "Rhythmic, synchronized whole-body massage using warm dosha-specific medicated oils, followed by herbal steam infusion to enhance microcirculation and settle the nervous system.",
     image: "/images/treatments/abhyanga.jpg",
