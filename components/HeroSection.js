@@ -11,7 +11,7 @@ export default function HeroSection() {
           brightness/contrast lift so it doesn't read gloomy on a narrow viewport;
           desktop keeps the centred crop and untouched tone. */}
       <img
-        src="/images/home-hero.png"
+        src="/images/home-hero.jpg"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-[65%_50%] md:object-center pointer-events-none brightness-[0.96] contrast-[1.03] md:brightness-100 md:contrast-100"

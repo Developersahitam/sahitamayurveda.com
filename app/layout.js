@@ -50,6 +50,19 @@ export const metadata = {
     "Holistic Wellness",
   ],
   alternates: { canonical: "/" },
+  // Favicon set lives in public/ and is referenced by absolute path. Only the
+  // sizes actually shipped are listed here (16/48/192 PNGs were not provided).
+  // public/favicon.ico is also served at /favicon.ico for legacy auto-discovery.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/favicon-180.png",
+    other: [
+      { rel: "icon", url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
   robots: {
     index: true,
     follow: true,

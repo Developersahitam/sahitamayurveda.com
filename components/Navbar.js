@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
 // Home, About Us and Contact are sections that live only on the homepage, so
@@ -23,6 +23,7 @@ const navLinks = [
 export default function Navbar({ solid = false }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -31,6 +32,20 @@ export default function Navbar({ solid = false }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close the mobile menu when tapping/clicking anywhere outside the header
+  // (the header contains the menu and its toggle button, so taps on those are
+  // ignored here and handled by their own handlers).
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [mobileMenuOpen]);
+
   // Over the hero image the bar is transparent with bone text; once scrolled it
   // settles onto a solid bone surface with dark text. `solid` forces that settled
   // state from the start — for pages that have no dark hero behind the bar.
@@ -38,6 +53,7 @@ export default function Navbar({ solid = false }) {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         onLight
           ? "bg-bone/95 backdrop-blur-md border-b border-wood/10 shadow-sm"
