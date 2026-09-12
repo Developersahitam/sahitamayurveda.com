@@ -6,7 +6,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/doctor-lookup"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

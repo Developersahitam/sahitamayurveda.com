@@ -1,67 +1,8 @@
 import { Resend } from "resend";
+import { buildEmail } from "@/lib/emailTemplates";
 
 const FROM_EMAIL = process.env.NOTIFICATION_FROM_EMAIL || "enquiry@sahitamayurveda.com";
 const RECIPIENT_EMAIL = process.env.NOTIFICATION_RECIPIENT_EMAIL || "enquiry@sahitamayurveda.com";
-
-function buildEmail(type, data) {
-  switch (type) {
-    case "contact":
-      return {
-        subject: "New Contact Form Enquiry",
-        text: [
-          `Name: ${data.name || "-"}`,
-          `Email: ${data.email || "-"}`,
-          data.phone ? `Phone: ${data.phone}` : null,
-          "",
-          "Message:",
-          data.message || "-",
-        ]
-          .filter((line) => line !== null)
-          .join("\n"),
-      };
-
-    case "consultation":
-      return {
-        subject: "New Consultation Request",
-        text: [
-          `Name: ${data.name || "-"}`,
-          `Phone: ${data.phone || "-"}`,
-          `Dosha Result: ${data.doshaResult || "-"}`,
-          data.preferFemaleDoctor ? "Prefers a female doctor: Yes" : null,
-        ]
-          .filter((line) => line !== null)
-          .join("\n"),
-      };
-
-    case "retreat":
-      return {
-        subject: "New Retreat Waitlist Signup",
-        text: `Email: ${data.email || "-"}`,
-      };
-
-    case "corporate":
-      return {
-        subject: "New Corporate Wellness Enquiry",
-        text: [
-          `Company: ${data.companyName || "-"}`,
-          `Contact: ${data.contactName || "-"}`,
-          data.designation ? `Designation: ${data.designation}` : null,
-          `Email: ${data.email || "-"}`,
-          `Phone: ${data.phone || "-"}`,
-          data.teamSize ? `Team size: ${data.teamSize}` : null,
-          data.interest ? `Interested in: ${data.interest}` : null,
-          "",
-          "Message:",
-          data.message || "-",
-        ]
-          .filter((line) => line !== null)
-          .join("\n"),
-      };
-
-    default:
-      return null;
-  }
-}
 
 export async function POST(request) {
   try {

@@ -8,6 +8,10 @@ const doctors = [
       "Rejuvenative & Geriatric Care · Women & Children's Wellness · Preventive Wellness · Medical Astrology · Joint & Spine Care · Yoga · Diet & Nutrition",
     bio: "She is passionate about making Ayurveda practical, relevant and meaningful for modern life. Her work focuses on preventive wellness, women's and children's health, rejuvenation and healthy ageing, with an emphasis on food, lifestyle, yoga and conscious living. She believes true healthcare begins long before illness — with how we eat, live, move and care for ourselves every day.",
     image: "/images/doctor-2.jpg",
+    // Her hair starts almost at the top edge of the source photo, so a
+    // pure "top" crop leaves virtually no headroom on the fixed-height
+    // mobile card — nudge down slightly to avoid feeling clipped.
+    mobileObjectPositionClass: "object-[center_12%]",
   },
   {
     id: "doc-2",
@@ -17,6 +21,9 @@ const doctors = [
     focus: "Gut Health · Mental Health · Pain Management · Marma · Holistic Performance",
     bio: "He focuses on gut health, mental wellness, pain management, Marma therapy and holistic human performance. His approach centres on engineering health through conscious awareness, helping individuals understand the signals of their body and mind, and consciously shape their habits, decisions, environment and daily choices towards greater health and performance.",
     image: "/images/doctor-1.jpg",
+    // More headroom above his head in the source photo — a straight
+    // top crop keeps the full head in frame with no adjustment needed.
+    mobileObjectPositionClass: "object-top",
   },
 ];
 
@@ -70,7 +77,7 @@ export default function DoctorsSection() {
               <img
                 src={doc.image}
                 alt={`Portrait of ${doc.name}`}
-                className="w-full sm:w-[300px] lg:w-[348px] h-[300px] sm:h-auto sm:self-stretch object-cover shrink-0"
+                className={`w-full sm:w-[300px] lg:w-[348px] h-[300px] sm:h-auto sm:self-stretch object-cover ${doc.mobileObjectPositionClass} sm:object-center shrink-0`}
               />
               <div className="flex flex-col justify-center gap-2.5 py-2">
                 <h3 className="font-serif font-bold text-wood text-[26px] md:text-[28px] leading-tight">

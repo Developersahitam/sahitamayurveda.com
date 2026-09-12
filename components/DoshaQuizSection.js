@@ -4,116 +4,215 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { submitLead } from "@/lib/firebase";
 
 // ============================================================================
-// PLACEHOLDER QUESTION DATA
-// Placeholder content only — real questions/copy come later. The component
-// switches on `type` to pick a layout pattern:
-//   'text-with-reference' — text option rows on the left, a non-interactive
-//                           tan reference panel on the right
-//   'image-options'       — a horizontal row of image cards that ARE the
-//                           selectable answers
-//   'select-all'          — like 'text-with-reference' but multi-select rows
-//                           (kept from the original flow so its validation
-//                           behaviour is unchanged)
-// Real content can be swapped in without touching component logic.
+// QUESTION BANK
+// The real 16-question assessment: Prakriti (constitution, 7 questions),
+// current Mental State (4 questions), and Ama / digestive residue (5
+// weighted questions). Every question is single-select text options — the
+// placeholder 'image-options' and 'select-all' layouts this file used to
+// support aren't used by any real question, so that branching has been
+// removed along with them (see TextOptionRows below).
 // ============================================================================
-export const doshaQuestions = [
-  {
-    type: "text-with-reference",
-    question: "How would you describe your natural sleep pattern?",
-    options: [
-      "Deep and unbroken, rarely wake up",
-      "Light and easily disturbed",
-      "Long and heavy, hard to wake up",
-    ],
-  },
-  {
-    type: "image-options",
-    question: "Which of these best matches your natural build?",
-    options: [
-      { label: "Thin, light frame", image: "/placeholder.jpg" },
-      { label: "Medium, athletic build", image: "/placeholder.jpg" },
-      { label: "Larger, solid frame", image: "/placeholder.jpg" },
-      { label: "Not sure yet", image: "/placeholder.jpg" },
-    ],
-  },
-  {
-    type: "text-with-reference",
-    question: "How would you describe your natural body frame?",
-    hint: "Think about your natural body frame when you are at your usual weight, rather than your current weight or temporary changes.",
-    options: [
-      "Thin, light, find it hard to gain weight",
-      "Medium build, gains and loses weight moderately",
-      "Larger frame, gains weight easily and stays on",
-    ],
-  },
-  {
-    type: "select-all",
-    question: "Which of these sound like you? Select all that apply.",
-    options: [
-      "Anxious when stressed",
-      "Impatient or irritable under pressure",
-      "Slow to start but steady",
-      "Prefer routine over spontaneity",
-    ],
-  },
+export const questionBank = [
+  // PRAKRITI (constitution — phrased as "generally/have been")
+  { id: "q1", section: "prakriti", text: "Your natural body build has generally been:", options: [
+    { id: "A", text: "Lean/light; I find it difficult to put on weight", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Medium; weight changes fairly easily", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Solid/sturdy; I tend to gain weight easily", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  { id: "q2", section: "prakriti", text: "Your skin is usually:", options: [
+    { id: "A", text: "Dry, thin or tends to become rough", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Warm, sensitive or prone to redness", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Soft, smooth and naturally moisturised", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  { id: "q3", section: "prakriti", text: "Your appetite is naturally:", options: [
+    { id: "A", text: "Unpredictable — sometimes very hungry, sometimes not", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Strong — I get noticeably irritable if I miss a meal", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Moderate — I can comfortably delay a meal", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ], hint: "Think about your everyday appetite pattern, not how you've felt the last few days." },
+  { id: "q4", section: "prakriti", text: "Your energy pattern is usually:", options: [
+    { id: "A", text: "Bursts of energy, followed by a crash", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Strong and driven; I can push myself hard", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Slow to get going, but I have good endurance", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  { id: "q5", section: "prakriti", text: "When you are under pressure, your natural reaction is:", options: [
+    { id: "A", text: "Worry / overthinking", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Irritation / impatience", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Withdrawal / becoming quiet and heavy", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  { id: "q6", section: "prakriti", text: "Your sleep naturally tends to be:", options: [
+    { id: "A", text: "Light; I wake easily", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Moderate; I usually sleep reasonably well", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Deep; I can sleep for long hours", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  { id: "q7", section: "prakriti", text: "How would people who have known you for years describe your pace?", options: [
+    { id: "A", text: "Quick, spontaneous, constantly changing", scores: { vata: 3, pitta: 0, kapha: 0 } },
+    { id: "B", text: "Focused, decisive, goal-oriented", scores: { vata: 0, pitta: 3, kapha: 0 } },
+    { id: "C", text: "Steady, calm, unhurried", scores: { vata: 0, pitta: 0, kapha: 3 } },
+  ]},
+  // MENTAL STATE (current — phrased as "last 2 weeks/recently")
+  { id: "q8", section: "mental_state", text: "Over the last 2 weeks, your mind has felt:", options: [
+    { id: "A", text: "Calm and clear", scores: { sattva: 3, rajas: 0, tamas: 0 } },
+    { id: "B", text: "Busy and constantly switched on", scores: { sattva: 0, rajas: 3, tamas: 0 } },
+    { id: "C", text: "Slow, dull or mentally heavy", scores: { sattva: 0, rajas: 0, tamas: 3 } },
+  ]},
+  { id: "q9", section: "mental_state", text: "How has your focus been recently?", options: [
+    { id: "A", text: "Clear and steady", scores: { sattva: 3, rajas: 0, tamas: 0 } },
+    { id: "B", text: "I jump between things and get distracted", scores: { sattva: 0, rajas: 3, tamas: 0 } },
+    { id: "C", text: "I struggle to get started or feel mentally foggy", scores: { sattva: 0, rajas: 0, tamas: 3 } },
+  ]},
+  { id: "q10", section: "mental_state", text: "Recently, your emotional pattern has been:", options: [
+    { id: "A", text: "Generally balanced", scores: { sattva: 3, rajas: 0, tamas: 0 } },
+    { id: "B", text: "Easily frustrated, restless or reactive", scores: { sattva: 0, rajas: 3, tamas: 0 } },
+    { id: "C", text: "Low motivation, withdrawn or emotionally flat", scores: { sattva: 0, rajas: 0, tamas: 3 } },
+  ]},
+  { id: "q11", section: "mental_state", text: "At the end of the day, your mind is usually:", options: [
+    { id: "A", text: "Able to switch off", scores: { sattva: 3, rajas: 0, tamas: 0 } },
+    { id: "B", text: "Still running — thinking, planning, scrolling", scores: { sattva: 0, rajas: 3, tamas: 0 } },
+    { id: "C", text: "Mentally exhausted and wanting to shut down", scores: { sattva: 0, rajas: 0, tamas: 3 } },
+  ]},
+  // AMA (digestive residue — weighted per symptom)
+  { id: "q12", section: "ama", weight: 2, text: "After meals, especially larger meals, you commonly feel:", options: [
+    { id: "A", text: "Light and comfortable", intensity: 0 },
+    { id: "B", text: "Heavy, sleepy or sluggish", intensity: 1 },
+    { id: "C", text: "Bloated / uncomfortable", intensity: 2 },
+  ]},
+  { id: "q13", section: "ama", weight: 2, text: "Your appetite recently has been:", options: [
+    { id: "A", text: "Clear and appropriately hungry at mealtimes", intensity: 0 },
+    { id: "B", text: "Reduced or difficult to predict", intensity: 1 },
+    { id: "C", text: "I feel full even without eating much", intensity: 2 },
+  ]},
+  { id: "q14", section: "ama", weight: 3, text: "Your tongue on most mornings is:", options: [
+    { id: "A", text: "Relatively clean", intensity: 0 },
+    { id: "B", text: "Noticeably coated, especially toward the back", intensity: 1 },
+    { id: "C", text: "Heavily coated and often feels sticky", intensity: 2 },
+  ]},
+  { id: "q15", section: "ama", weight: 2, text: "Your bowel movements recently have been:", options: [
+    { id: "A", text: "Regular and easy", intensity: 0 },
+    { id: "B", text: "Irregular / sticky / incomplete", intensity: 1 },
+    { id: "C", text: "Heavy, difficult, or a feeling the bowel hasn't emptied properly", intensity: 2 },
+  ]},
+  { id: "q16", section: "ama", weight: 1, text: "Over the last 2 weeks, how often have you felt a vague combination of heaviness, sluggishness, coated tongue, poor appetite or post-meal discomfort?", options: [
+    { id: "A", text: "Rarely", intensity: 0 },
+    { id: "B", text: "Sometimes", intensity: 1 },
+    { id: "C", text: "Frequently", intensity: 2 },
+  ]},
 ];
 
 // ============================================================================
-// PLACEHOLDER SCORING LOGIC
-// This intentionally does NOT weigh which specific options were picked — the
-// placeholder data above has no per-option Dosha tagging, and real weighted
-// scoring needs the client's actual methodology, not yet available. This just
-// produces a plausible-looking, clearly-fake percentage split so the result
-// screen's layout can be reviewed. Replace entirely once real scoring rules
-// and per-option Dosha mappings are provided.
+// SCORING
 // ============================================================================
-const PLACEHOLDER_PROFILES = [
-  {
-    primary: "Vata",
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+export function calculatePrakriti(answers) {
+  const totals = { vata: 0, pitta: 0, kapha: 0 };
+  questionBank.filter((q) => q.section === "prakriti").forEach((q) => {
+    const chosen = q.options.find((o) => o.id === answers[q.id]);
+    if (chosen) {
+      totals.vata += chosen.scores.vata;
+      totals.pitta += chosen.scores.pitta;
+      totals.kapha += chosen.scores.kapha;
+    }
+  });
+  const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const [topDosha, topScore] = sorted[0];
+  const [secondDosha, secondScore] = sorted[1];
+  let dominant, confidence;
+  if (topScore - secondScore >= 6) {
+    dominant = capitalize(topDosha);
+    confidence = "High";
+  } else if (topScore - secondScore >= 3) {
+    dominant = `${capitalize(topDosha)}-${capitalize(secondDosha)}`;
+    confidence = "Moderate";
+  } else {
+    dominant = "Tridoshic / Balanced";
+    confidence = "Moderate";
+  }
+  const total = totals.vata + totals.pitta + totals.kapha;
+  return {
+    ...totals,
+    dominant,
+    confidence,
+    percentages: {
+      vata: Math.round((totals.vata / total) * 100),
+      pitta: Math.round((totals.pitta / total) * 100),
+      kapha: Math.round((totals.kapha / total) * 100),
+    },
+  };
+}
+
+export function calculateMentalState(answers) {
+  const totals = { sattva: 0, rajas: 0, tamas: 0 };
+  questionBank.filter((q) => q.section === "mental_state").forEach((q) => {
+    const chosen = q.options.find((o) => o.id === answers[q.id]);
+    if (chosen) {
+      totals.sattva += chosen.scores.sattva;
+      totals.rajas += chosen.scores.rajas;
+      totals.tamas += chosen.scores.tamas;
+    }
+  });
+  const dominant = Object.entries(totals).sort((a, b) => b[1] - a[1])[0][0];
+  return { ...totals, dominant: capitalize(dominant) };
+}
+
+export function calculateAma(answers) {
+  let score = 0;
+  questionBank.filter((q) => q.section === "ama").forEach((q) => {
+    const chosen = q.options.find((o) => o.id === answers[q.id]);
+    if (chosen) score += chosen.intensity * q.weight;
+  });
+  let level;
+  if (score <= 5) level = "Low";
+  else if (score <= 10) level = "Mild";
+  else if (score <= 16) level = "Moderate";
+  else level = "High";
+  return { score, level };
+}
+
+// General-characteristics copy for each base Dosha. Shown for the
+// top-scoring Dosha even when the overall result is a dual combination
+// (e.g. "Vata-Pitta") or Tridoshic — this is generic Dosha description, not
+// combination-specific interpretation. Per-combination write-ups and any
+// red-flag/safety copy are intentionally NOT included in this pass; both
+// need to come from Dr. Jishnu before this goes live.
+const DOSHA_INFO = {
+  vata: {
     elements: "Air · Space",
-    vata: 52,
-    pitta: 28,
-    kapha: 20,
     description:
       "You lean predominantly Vata — governed by Air and Space. Naturally quick-minded, creative, and energetic, this constitution tends to thrive on warmth, routine, and grounding therapies.",
     understanding:
       "Vata governs movement in the body and mind — circulation, breath, and the nervous system. When balanced, it shows up as creativity and adaptability; when out of balance, as restlessness or anxiety. Warm, regular routines and grounding, nourishing habits tend to support this constitution best.",
   },
-  {
-    primary: "Pitta",
+  pitta: {
     elements: "Fire · Water",
-    vata: 24,
-    pitta: 51,
-    kapha: 25,
     description:
       "You lean predominantly Pitta — governed by Fire and Water. Sharp, driven, and naturally efficient, this constitution tends to thrive on cooling routines, measured pace, and calming therapies.",
     understanding:
       "Pitta governs transformation — digestion, metabolism, and mental focus. When balanced, it shows up as clarity and leadership; when out of balance, as irritability or overheating. Cooling foods, a measured pace, and time away from intensity tend to support this constitution best.",
   },
-  {
-    primary: "Kapha",
+  kapha: {
     elements: "Earth · Water",
-    vata: 22,
-    pitta: 26,
-    kapha: 52,
     description:
       "You lean predominantly Kapha — governed by Earth and Water. Steady, calm, and naturally enduring, this constitution tends to thrive on stimulation, active movement, and lighter routines.",
     understanding:
       "Kapha governs structure and stability — the body's tissues, immunity, and steadiness of mind. When balanced, it shows up as calm endurance; when out of balance, as heaviness or inertia. Regular movement, variety, and lighter routines tend to support this constitution best.",
   },
-];
+};
 
-/**
- * PLACEHOLDER tally: picks one of a few illustrative profiles based on how
- * many total selections were made across the quiz. Not real scoring — purely
- * so the result screen has something plausible-looking to render and review.
- */
-export function calculateDosha(answers) {
-  const answerCount = Object.values(answers).reduce(
-    (sum, value) => sum + (Array.isArray(value) ? value.length : value !== undefined ? 1 : 0),
-    0
-  );
-  return PLACEHOLDER_PROFILES[answerCount % PLACEHOLDER_PROFILES.length];
+// Lookup-table descriptions for the two new result sections — deliberately
+// short and generic rather than AI-generated or invented per-combination
+// interpretation (see note above DOSHA_INFO).
+const MENTAL_STATE_DESCRIPTIONS = {
+  Sattva: "Your mind currently feels calm and settled.",
+  Rajas: "Your mind currently feels highly active and stimulated, with some difficulty switching off.",
+  Tamas: "Your mind currently feels heavy or under-stimulated.",
+};
+
+function amaDescription(level) {
+  if (level === "Low") return "Your digestion currently shows minimal signs of accumulated toxins.";
+  if (level === "High") return "Your answers suggest notable digestive residue — worth discussing with a Vaidya.";
+  return "Some of your answers point toward incomplete digestion."; // Mild or Moderate
 }
 
 // Reference plates shown in the question's hint popover. Illustrative context
@@ -293,108 +392,31 @@ function PrimaryButton({ children, onClick, className = "" }) {
 }
 
 // ============================================================================
-// OPTION VARIANTS
+// OPTIONS — every question in the real assessment is single-select text
+// options, identified by option id ("A"/"B"/"C") so scoring can look the
+// chosen option back up by id. The 'image-options' and 'select-all' variants
+// this file used to support are gone — no real question uses them.
 // ============================================================================
 
 function TextOptionRows({ options, selected, onSelect }) {
   return (
     <div role="radiogroup" className="border-t border-charcoal/10">
-      {options.map((option, idx) => {
-        const isSelected = selected === option;
+      {options.map((option) => {
+        const isSelected = selected === option.id;
         return (
           <button
-            key={idx}
+            key={option.id}
             type="button"
             role="radio"
             aria-checked={isSelected}
-            onClick={() => onSelect(option)}
+            onClick={() => onSelect(option.id)}
             className={`w-full text-left py-[18px] sm:py-5 pl-4 pr-3 border-b border-charcoal/10 border-l-2 font-sans text-base leading-snug transition-colors focus-ring ${
               isSelected
                 ? "border-l-olive text-olive font-medium"
                 : "border-l-transparent text-charcoal [@media(hover:hover)]:hover:text-olive/70"
             }`}
           >
-            {option}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function SelectAllRows({ options, selected, onToggle }) {
-  return (
-    <div role="group" className="border-t border-charcoal/10">
-      {options.map((option, idx) => {
-        const isSelected = selected.includes(option);
-        return (
-          <button
-            key={idx}
-            type="button"
-            role="checkbox"
-            aria-checked={isSelected}
-            onClick={() => onToggle(option)}
-            className="w-full flex items-center gap-3.5 text-left py-[18px] sm:py-5 pl-1 pr-3 border-b border-charcoal/10 font-sans text-base leading-snug transition-colors focus-ring group"
-          >
-            <span
-              className={`w-[18px] h-[18px] flex-shrink-0 border rounded-[3px] flex items-center justify-center transition-colors ${
-                isSelected
-                  ? "bg-olive border-olive"
-                  : "border-charcoal/30 [@media(hover:hover)]:group-hover:border-olive/60"
-              }`}
-            >
-              {isSelected && (
-                <svg
-                  className="w-3 h-3 text-ivory"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              )}
-            </span>
-            <span className={isSelected ? "text-olive font-medium" : "text-charcoal"}>{option}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function ImageOptionCards({ options, selected, onSelect }) {
-  return (
-    <div
-      role="radiogroup"
-      className="grid grid-cols-2 gap-3 sm:gap-4 md:flex md:gap-5"
-    >
-      {options.map((option) => {
-        const isSelected = selected === option.label;
-        return (
-          <button
-            key={option.label}
-            type="button"
-            role="radio"
-            aria-checked={isSelected}
-            onClick={() => onSelect(option.label)}
-            className={`w-full md:w-auto md:flex-1 text-left rounded-brand border-2 overflow-hidden transition-colors focus-ring ${
-              isSelected ? "border-olive" : "border-charcoal/15 [@media(hover:hover)]:hover:border-olive/50"
-            }`}
-          >
-            {/* Placeholder image — swap for a real <img src={option.image}> later. */}
-            <div className="aspect-[16/9] sm:aspect-[3/2] bg-quiz-indigo/[0.06] border-b border-charcoal/10 flex items-center justify-center">
-              <span className="font-sans text-[11px] uppercase tracking-tracked text-quiz-slate/70">
-                Image
-              </span>
-            </div>
-            <p
-              className={`font-sans text-[13px] md:text-sm leading-snug px-3 py-2.5 md:px-3.5 md:py-3 ${
-                isSelected ? "text-olive font-medium" : "text-charcoal"
-              }`}
-            >
-              {option.label}
-            </p>
+            {option.text}
           </button>
         );
       })}
@@ -436,7 +458,7 @@ function IntroScreen({ totalSteps, onContinue }) {
 // RESULT SCREEN — renders statically, no reveal/fade animation
 // ============================================================================
 
-function ResultScreen({ doshaResult }) {
+function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [preferFemaleDoctor, setPreferFemaleDoctor] = useState(false);
@@ -444,6 +466,19 @@ function ResultScreen({ doshaResult }) {
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(null);
+
+  const [isConsulting, setIsConsulting] = useState(false);
+  const [consultError, setConsultError] = useState(null);
+
+  // Descriptive copy (elements/description/understanding) is keyed off the
+  // single top-scoring Dosha, even when `prakriti.dominant` itself reads as
+  // a dual combination ("Vata-Pitta") or "Tridoshic / Balanced" — see the
+  // note above DOSHA_INFO.
+  const topDoshaKey = ["vata", "pitta", "kapha"].reduce(
+    (top, key) => (prakriti[key] > prakriti[top] ? key : top),
+    "vata"
+  );
+  const doshaInfo = DOSHA_INFO[topDoshaKey];
 
   const handleSaveAssessment = async () => {
     if (!name.trim() || !phone.trim()) {
@@ -458,7 +493,9 @@ function ResultScreen({ doshaResult }) {
       const res = await submitLead({
         name: name.trim(),
         phone: phone.trim(),
-        doshaResult: doshaResult.primary,
+        doshaResult: prakriti.dominant,
+        mentalState: mentalState.dominant,
+        amaLevel: ama.level,
         preferFemaleDoctor,
         source: "dosha_quiz",
       });
@@ -475,12 +512,58 @@ function ResultScreen({ doshaResult }) {
     }
   };
 
-  const handleConsultClick = () => {
-    const doshaName = doshaResult.primary; // adjust to match actual variable name holding the result
-    const preferFemale = preferFemaleDoctor; // adjust to match actual state variable, if it exists
+  const handleConsultClick = async () => {
+    setIsConsulting(true);
+    setConsultError(null);
 
-    let message = `Hello Sahitam Ayurveda, I'd like to consult a Vaidya regarding my Dosha assessment.\n\nDosha: ${doshaName}`;
-    if (preferFemale) {
+    // Open the tab synchronously, in direct response to the click — a
+    // window.open() after the `await` below loses the click's user-gesture
+    // context and gets popup-blocked in most browsers. Point it at wa.me
+    // once the referenceId is ready.
+    const whatsappTab = window.open("", "_blank");
+
+    // Persist the full result (Admin SDK, server-side — see
+    // /api/submit-dosha-result) and get back a short referenceId so a
+    // doctor can look the assessment up from the WhatsApp message alone,
+    // without database access.
+    let referenceId = null;
+    try {
+      const res = await fetch("/api/submit-dosha-result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          preferFemaleDoctor,
+          rawAnswers,
+          prakriti,
+          mentalState,
+          ama,
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok && body.success) {
+        referenceId = body.referenceId;
+      } else {
+        console.error("Failed to save dosha result:", body.error);
+      }
+    } catch (err) {
+      console.error("Failed to save dosha result:", err);
+    } finally {
+      setIsConsulting(false);
+    }
+
+    if (!referenceId) {
+      // Don't block the consult flow on a failed save — the doctor still
+      // gets the result summary on WhatsApp, just without a lookup code.
+      setConsultError(
+        "Couldn't generate a reference ID, but you can still message us — your results are included below."
+      );
+    }
+
+    let message = referenceId ? `Ref: ${referenceId}\n\n` : "";
+    message += `Hello Sahitam Ayurveda, I'd like to consult a Vaidya regarding my Dosha assessment.\n\nPrakriti (Constitution): ${prakriti.dominant}\nCurrent Mental State: ${mentalState.dominant}\nAma Tendency: ${ama.level}`;
+    if (preferFemaleDoctor) {
       message += `\n\nI'd prefer a female doctor if possible.`;
     }
 
@@ -490,7 +573,14 @@ function ResultScreen({ doshaResult }) {
     const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
-    window.open(whatsappUrl, '_blank');
+    if (whatsappTab) {
+      whatsappTab.location.href = whatsappUrl;
+    } else {
+      // Popup blocked despite opening synchronously (e.g. browser setting) —
+      // fall back to a normal navigation attempt rather than losing the
+      // referenceId silently.
+      window.open(whatsappUrl, "_blank");
+    }
   };
 
   return (
@@ -509,12 +599,12 @@ function ResultScreen({ doshaResult }) {
 
           <p className="font-sans text-quiz-slate text-base sm:text-lg mt-4">Your dominant Dosha is</p>
           <h2 className="font-serif font-bold uppercase tracking-tightest leading-[0.95] text-quiz-indigo text-[3.25rem] sm:text-[4.25rem] lg:text-[5rem] mt-1">
-            {doshaResult.primary}
+            {prakriti.dominant}
           </h2>
-          <p className="font-serif italic text-wood text-lg sm:text-xl mt-3">{doshaResult.elements}</p>
+          <p className="font-serif italic text-wood text-lg sm:text-xl mt-3">{doshaInfo.elements}</p>
 
           <p className="font-sans text-charcoal text-base sm:text-lg leading-relaxed mt-6 max-w-2xl">
-            {doshaResult.description}
+            {doshaInfo.description}
           </p>
 
           {/* Percentage breakdown — one fill colour per Dosha, tan track */}
@@ -523,12 +613,12 @@ function ResultScreen({ doshaResult }) {
               <div key={key}>
                 <div className="flex items-baseline justify-between mb-2">
                   <span className="font-sans font-medium text-charcoal text-sm">{label}</span>
-                  <span className="font-sans text-quiz-slate text-sm">{doshaResult[key]}%</span>
+                  <span className="font-sans text-quiz-slate text-sm">{prakriti.percentages[key]}%</span>
                 </div>
                 <div className="h-2.5 rounded-full bg-beige overflow-hidden">
                   <div
                     className={`h-full rounded-full ${fill}`}
-                    style={{ width: `${doshaResult[key]}%` }}
+                    style={{ width: `${prakriti.percentages[key]}%` }}
                   />
                 </div>
               </div>
@@ -536,8 +626,35 @@ function ResultScreen({ doshaResult }) {
           </div>
 
           <p className="font-sans text-quiz-slate text-base leading-relaxed mt-10 max-w-2xl">
-            {doshaResult.understanding}
+            {doshaInfo.understanding}
           </p>
+
+          {/* Your Current Mental State — from calculateMentalState(), same
+              section treatment as "Save your assessment" below. */}
+          <div className="mt-12 max-w-xl border-t border-charcoal/10 pt-8">
+            <p className="font-serif italic text-charcoal text-lg sm:text-xl">
+              Your Current Mental State
+            </p>
+            <p className="font-serif font-bold text-quiz-indigo text-2xl sm:text-3xl mt-2">
+              {mentalState.dominant}
+            </p>
+            <p className="font-sans text-quiz-slate text-sm leading-relaxed mt-2 max-w-md">
+              {MENTAL_STATE_DESCRIPTIONS[mentalState.dominant]}
+            </p>
+          </div>
+
+          {/* Your Ama Tendency — from calculateAma(). */}
+          <div className="mt-12 max-w-xl border-t border-charcoal/10 pt-8">
+            <p className="font-serif italic text-charcoal text-lg sm:text-xl">
+              Your Ama Tendency
+            </p>
+            <p className="font-serif font-bold text-quiz-indigo text-2xl sm:text-3xl mt-2">
+              {ama.level}
+            </p>
+            <p className="font-sans text-quiz-slate text-sm leading-relaxed mt-2 max-w-md">
+              {amaDescription(ama.level)}
+            </p>
+          </div>
 
           {/* Save your assessment — writes a lead to Firestore (source: dosha_quiz) */}
           <div className="mt-12 max-w-xl border-t border-charcoal/10 pt-8">
@@ -630,12 +747,17 @@ function ResultScreen({ doshaResult }) {
             Ready to understand your wellness journey?
           </p>
 
+          {consultError && (
+            <p className="font-sans text-terracotta text-sm mt-3">{consultError}</p>
+          )}
+
           <button
             type="button"
             onClick={handleConsultClick}
-            className="btn-manrope uppercase w-full bg-olive text-ivory py-4 px-6 rounded-brand transition-colors hover:bg-olive/90 focus-ring mt-5"
+            disabled={isConsulting}
+            className="btn-manrope uppercase w-full bg-olive text-ivory py-4 px-6 rounded-brand transition-colors hover:bg-olive/90 focus-ring mt-5 disabled:opacity-60"
           >
-            Consult a Vaidya
+            {isConsulting ? "Preparing…" : "Consult a Vaidya"}
           </button>
         </div>
       </div>
@@ -654,11 +776,11 @@ export default function DoshaQuizSection() {
   const [showError, setShowError] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
-  const [doshaResult, setDoshaResult] = useState(null);
+  const [results, setResults] = useState(null); // { prakriti, mentalState, ama }
 
-  const totalQuestions = doshaQuestions.length;
+  const totalQuestions = questionBank.length;
   const totalSteps = totalQuestions + 1; // intro + questions
-  const currentQuestion = doshaQuestions[currentStep];
+  const currentQuestion = questionBank[currentStep];
   const isLastQuestion = currentStep === totalQuestions - 1;
 
   // Stable identities so QuestionHeadline's outside-click effect doesn't
@@ -666,28 +788,15 @@ export default function DoshaQuizSection() {
   const toggleHint = useCallback(() => setHintOpen((o) => !o), []);
   const closeHint = useCallback(() => setHintOpen(false), []);
 
-  const handleSelectSingle = (value) => {
-    setAnswers((prev) => ({ ...prev, [currentStep]: value }));
+  // Answers are keyed by question id (e.g. "q1"), not step index, so the
+  // scoring functions — which look answers up by q.id — work regardless of
+  // question order.
+  const handleSelectSingle = (optionId) => {
+    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionId }));
     setShowError(false);
   };
 
-  const handleToggleMulti = (value) => {
-    setAnswers((prev) => {
-      const current = Array.isArray(prev[currentStep]) ? prev[currentStep] : [];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value];
-      return { ...prev, [currentStep]: next };
-    });
-    setShowError(false);
-  };
-
-  const isCurrentAnswered = () => {
-    const answer = answers[currentStep];
-    return currentQuestion.type === "select-all"
-      ? Array.isArray(answer) && answer.length > 0
-      : answer !== undefined;
-  };
+  const isCurrentAnswered = () => answers[currentQuestion.id] !== undefined;
 
   const handleNext = () => {
     if (!isCurrentAnswered()) {
@@ -699,7 +808,11 @@ export default function DoshaQuizSection() {
     setHintOpen(false);
 
     if (isLastQuestion) {
-      setDoshaResult(calculateDosha(answers));
+      setResults({
+        prakriti: calculatePrakriti(answers),
+        mentalState: calculateMentalState(answers),
+        ama: calculateAma(answers),
+      });
       setIsCompleted(true);
     } else {
       setCurrentStep((prev) => prev + 1);
@@ -722,16 +835,18 @@ export default function DoshaQuizSection() {
   };
 
   const nextLabel = isLastQuestion ? "See Result" : "Next";
-  const errorText =
-    currentQuestion?.type === "select-all"
-      ? "Select at least one option before continuing."
-      : "Select an answer before continuing.";
+  const errorText = "Select an answer before continuing.";
 
   return (
     <section id="quiz" className="h-full w-full bg-bone overflow-hidden">
       <div className="h-full max-w-editorial mx-auto px-5 md:px-16">
         {isCompleted ? (
-          <ResultScreen doshaResult={doshaResult} />
+          <ResultScreen
+            prakriti={results.prakriti}
+            mentalState={results.mentalState}
+            ama={results.ama}
+            rawAnswers={answers}
+          />
         ) : !started ? (
           <IntroScreen totalSteps={totalSteps} onContinue={handleStart} />
         ) : (
@@ -761,36 +876,20 @@ export default function DoshaQuizSection() {
                 here, never the page. */}
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain mt-6 sm:mt-8 pr-1 [scrollbar-gutter:stable]">
               <QuestionHeadline
-                question={currentQuestion.question}
+                question={currentQuestion.text}
                 hint={currentQuestion.hint}
-                showReference={currentQuestion.type !== "image-options"}
+                showReference
                 hintOpen={hintOpen}
                 onToggleHint={toggleHint}
                 onCloseHint={closeHint}
               />
 
               <div className="mt-7 sm:mt-9">
-                {currentQuestion.type === "image-options" ? (
-                  <ImageOptionCards
-                    options={currentQuestion.options}
-                    selected={answers[currentStep]}
-                    onSelect={handleSelectSingle}
-                  />
-                ) : currentQuestion.type === "select-all" ? (
-                  <SelectAllRows
-                    options={currentQuestion.options}
-                    selected={
-                      Array.isArray(answers[currentStep]) ? answers[currentStep] : []
-                    }
-                    onToggle={handleToggleMulti}
-                  />
-                ) : (
-                  <TextOptionRows
-                    options={currentQuestion.options}
-                    selected={answers[currentStep]}
-                    onSelect={handleSelectSingle}
-                  />
-                )}
+                <TextOptionRows
+                  options={currentQuestion.options}
+                  selected={answers[currentQuestion.id]}
+                  onSelect={handleSelectSingle}
+                />
               </div>
 
               {/* Keeps the last option clear of the footer when scrolled down. */}
