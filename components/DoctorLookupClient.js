@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { questionBank } from "@/components/DoshaQuizSection";
+
+// Question/option text comes straight from the quiz's own questionBank so it
+// stays in sync. Ids that no longer exist fall back to the raw id / letter.
+const questionsById = Object.fromEntries(questionBank.map((q) => [q.id, q]));
 
 function Field({ label, value }) {
   return (
@@ -41,21 +46,29 @@ function RecordDetails({ record }) {
         <Field label="Doctor Preference" value={record.preferFemaleDoctor ? "Female Vaidya preferred" : "No preference stated"} />
       </div>
 
-      <p className="font-serif italic text-deep-brown text-base mt-6">Raw answers</p>
-      <p className="font-sans text-xs text-taupe mt-1">
-        Question ID → answer letter, for full traceability back to the assessment.
-      </p>
-      <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2">
-        {answerEntries.map(([qId, optionId]) => (
-          <div
-            key={qId}
-            className="font-sans text-xs bg-ivory border border-charcoal/10 rounded-[4px] px-2 py-1.5 flex justify-between"
-          >
-            <span className="text-taupe">{qId}</span>
-            <span className="text-deep-brown font-medium">{optionId}</span>
-          </div>
-        ))}
-      </div>
+      <p className="font-serif italic text-deep-brown text-base mt-6">Answers</p>
+      <ol className="mt-3 space-y-3">
+        {answerEntries.map(([qId, optionId]) => {
+          const question = questionsById[qId];
+          const option = question?.options.find((o) => o.id === optionId);
+          return (
+            <li
+              key={qId}
+              className="font-sans text-sm bg-ivory border border-charcoal/10 rounded-[4px] px-3 py-2.5"
+            >
+              <p className="text-taupe text-xs">
+                {qId.toUpperCase()}
+                {question?.section ? ` · ${question.section.replace("_", " ")}` : ""}
+              </p>
+              <p className="text-deep-brown mt-0.5">{question?.text || "(question no longer in quiz)"}</p>
+              <p className="text-deep-brown font-medium mt-1">
+                {optionId}
+                {option ? ` — ${option.text}` : ""}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
