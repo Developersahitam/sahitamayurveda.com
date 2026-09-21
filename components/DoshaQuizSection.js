@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { submitLead } from "@/lib/firebase";
+import { whatsappHref } from "@/lib/contact";
 
 // ============================================================================
 // QUESTION BANK
@@ -567,11 +568,8 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
       message += `\n\nI'd prefer a female doctor if possible.`;
     }
 
-    const encodedMessage = encodeURIComponent(message);
-    // wa.me wants a digits-only number — strip the leading "+" (and any spaces)
-    // that NEXT_PUBLIC_WHATSAPP_NUMBER carries, e.g. "+917259264719".
-    const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    // Shared helper strips the "+" from NEXT_PUBLIC_WHATSAPP_NUMBER for wa.me.
+    const whatsappUrl = whatsappHref(message);
 
     if (whatsappTab) {
       whatsappTab.location.href = whatsappUrl;
