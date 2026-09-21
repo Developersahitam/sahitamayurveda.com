@@ -470,6 +470,7 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
 
   const [isConsulting, setIsConsulting] = useState(false);
   const [consultError, setConsultError] = useState(null);
+  const [referenceId, setReferenceId] = useState(null);
 
   // Descriptive copy (elements/description/understanding) is keyed off the
   // single top-scoring Dosha, even when `prakriti.dominant` itself reads as
@@ -527,7 +528,7 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
     // /api/submit-dosha-result) and get back a short referenceId so a
     // doctor can look the assessment up from the WhatsApp message alone,
     // without database access.
-    let referenceId = null;
+    let newReferenceId = null;
     try {
       const res = await fetch("/api/submit-dosha-result", {
         method: "POST",
@@ -544,7 +545,8 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.success) {
-        referenceId = body.referenceId;
+        newReferenceId = body.referenceId;
+        setReferenceId(newReferenceId);
       } else {
         console.error("Failed to save dosha result:", body.error);
       }
@@ -554,7 +556,7 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
       setIsConsulting(false);
     }
 
-    if (!referenceId) {
+    if (!newReferenceId) {
       // Don't block the consult flow on a failed save — the doctor still
       // gets the result summary on WhatsApp, just without a lookup code.
       setConsultError(
@@ -562,7 +564,7 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
       );
     }
 
-    let message = referenceId ? `Ref: ${referenceId}\n\n` : "";
+    let message = newReferenceId ? `Ref: ${newReferenceId}\n\n` : "";
     message += `Hello Sahitam Ayurveda, I'd like to consult a Vaidya regarding my Dosha assessment.\n\nPrakriti (Constitution): ${prakriti.dominant}\nCurrent Mental State: ${mentalState.dominant}\nAma Tendency: ${ama.level}`;
     if (preferFemaleDoctor) {
       message += `\n\nI'd prefer a female doctor if possible.`;
@@ -757,6 +759,15 @@ function ResultScreen({ prakriti, mentalState, ama, rawAnswers }) {
           >
             {isConsulting ? "Preparing…" : "Consult a Vaidya"}
           </button>
+
+          {referenceId && (
+            <div className="mt-5 rounded-brand border border-charcoal/10 bg-quiz-indigo/[0.06] px-5 py-4">
+              <p className="font-sans text-quiz-slate text-sm">Show this code to your doctor:</p>
+              <p className="font-serif font-bold text-quiz-indigo text-2xl tracking-wide mt-1 select-all">
+                {referenceId}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
