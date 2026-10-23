@@ -4,7 +4,7 @@ const doctors = [
     name: "Dr. Poorna Hebbar",
     designation: "Founder & Ayurveda Physician, Sahitam Ayurveda",
     qualification:
-      "BAMS (RGUHS) · Yoga Instructor Course (RYS 200) · BLS · Motivational Interviewing (NIMHANS) · KAUPB Reg. No. 55518 A",
+      "BAMS (RGUHS) · Yoga Instructor Course (RYS 200) · BLS · Motivational Interviewing (NIMHANS)",
     focus:
       "Rejuvenative & Geriatric Care · Women & Children's Wellness · Preventive Wellness · Medical Astrology · Joint & Spine Care · Yoga · Diet & Nutrition",
     bio: "She is passionate about making Ayurveda practical, relevant and meaningful for modern life. Her work focuses on preventive wellness, women's and children's health, rejuvenation and healthy ageing, with an emphasis on food, lifestyle, yoga and conscious living. She believes true healthcare begins long before illness — with how we eat, live, move and care for ourselves every day.",
@@ -19,7 +19,7 @@ const doctors = [
     name: "Dr. Jishnu Sujit",
     designation: "Founder & Consulting Physician, Sahitam Ayurveda",
     qualification:
-      "BAMS (RGUHS) · PG Diploma in Clinical Psychology · Motivational Interviewing (NIMHANS) · KAUPB Reg. No. 56291 A",
+      "BAMS (RGUHS) · PG Diploma in Clinical Psychology · Motivational Interviewing (NIMHANS)",
     focus: "Gut Health · Mental Health · Pain Management · Marma · Holistic Performance",
     bio: "He focuses on gut health, mental wellness, pain management, Marma therapy and holistic human performance. His approach centres on engineering health through conscious awareness, helping individuals understand the signals of their body and mind, and consciously shape their habits, decisions, environment and daily choices towards greater health and performance.",
     image: "/images/doctor-1.jpg",
