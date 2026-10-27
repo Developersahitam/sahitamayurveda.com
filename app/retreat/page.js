@@ -23,7 +23,8 @@ export default function RetreatPage() {
       <main className="flex-1">
         {/* §1 — Hero */}
         <PageHero
-          image="/images/retreat-hero.jpg"
+          image="/images/retreat-hero-room.jpg"
+          imagePosition="center 20%"
           eyebrow="Coming Soon"
           title="STEP AWAY. SLOW DOWN. RESET."
           subtitle="A deeper health experience for those who need more than consultations and treatments."

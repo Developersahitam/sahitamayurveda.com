@@ -10,6 +10,7 @@ import { DownloadIcon } from "@/components/BrochureDownload";
 export default function PageHero({
   image,
   imageAlt = "",
+  imagePosition = "center", // CSS object-position for the background image
   eyebrow,
   title,
   subtitle,
@@ -23,6 +24,7 @@ export default function PageHero({
         src={image}
         alt={imageAlt}
         aria-hidden={imageAlt ? undefined : "true"}
+        style={{ objectPosition: imagePosition }}
         className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
       />
       {/* Legibility scrim — darker on the left where the copy sits */}
