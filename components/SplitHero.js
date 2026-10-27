@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PlaceholderImage from "@/components/PlaceholderImage";
+import { DownloadIcon } from "@/components/BrochureDownload";
 
 /**
  * Two-column hero for interior pages: headline + supporting copy + two CTAs on
@@ -19,7 +20,7 @@ export default function SplitHero({
   title,
   subtitle, // string, or string[] for multiple paragraphs
   primaryCta, // { label, href }
-  secondaryCta, // { label, href }
+  secondaryCta, // { label, href, download? } — `download` (file name) renders a file-download link
   image,
   imageAlt = "",
   imageLabel = "Clinic photo to come", // placeholder caption until `image` is set
@@ -73,14 +74,26 @@ export default function SplitHero({
                     {primaryCta.label}
                   </Link>
                 )}
-                {secondaryCta && (
-                  <Link
-                    href={secondaryCta.href}
-                    className="inline-flex w-full md:w-auto items-center justify-center border border-wood text-wood font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-wood hover:text-bone focus-ring transition-colors"
-                  >
-                    {secondaryCta.label}
-                  </Link>
-                )}
+                {secondaryCta &&
+                  (secondaryCta.download ? (
+                    // File download (e.g. brochure PDF) — plain <a download>,
+                    // not a Next <Link>, so the browser saves the file.
+                    <a
+                      href={secondaryCta.href}
+                      download={secondaryCta.download}
+                      className="inline-flex w-full md:w-auto items-center justify-center gap-2.5 border border-wood text-wood font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-wood hover:text-bone focus-ring transition-colors"
+                    >
+                      <DownloadIcon />
+                      {secondaryCta.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={secondaryCta.href}
+                      className="inline-flex w-full md:w-auto items-center justify-center border border-wood text-wood font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-wood hover:text-bone focus-ring transition-colors"
+                    >
+                      {secondaryCta.label}
+                    </Link>
+                  ))}
               </div>
             )}
           </div>

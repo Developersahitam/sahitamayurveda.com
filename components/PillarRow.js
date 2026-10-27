@@ -41,9 +41,22 @@ export default function PillarRow({ eyebrow, heading, intro, pillars = [] }) {
               <h3 className="font-serif font-bold text-deep-brown text-xl md:text-[22px] leading-snug tracking-tightest">
                 {pillar.title}
               </h3>
-              <p className="font-body text-taupe text-[15px]">
-                {pillar.description}
-              </p>
+              {pillar.tagline && (
+                <span className="font-eyebrow text-wood tracking-tracked text-xs">
+                  {pillar.tagline}
+                </span>
+              )}
+              {Array.isArray(pillar.description) ? (
+                pillar.description.map((paragraph, pIdx) => (
+                  <p key={pIdx} className="font-body text-taupe text-[15px]">
+                    {paragraph}
+                  </p>
+                ))
+              ) : (
+                <p className="font-body text-taupe text-[15px]">
+                  {pillar.description}
+                </p>
+              )}
             </article>
           ))}
         </div>

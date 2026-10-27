@@ -4,9 +4,9 @@ import { useState } from "react";
 import { submitRetreatEmail } from "@/lib/firebase";
 
 export default function RetreatSection({
-  eyebrow = "COMING SOON • SAHITAM SANCTUARY RETREAT",
-  heading = "A new way to experience wellness.",
-  body = "We are preparing an immersive residential sanctuary immersed in lush medicinal groves — offering multi-week curative Panchakarma retreats, mindful sattvic cuisine, and silent restorative gardens.",
+  eyebrow = "Stay Connected",
+  heading = "Be part of the journey.",
+  body = "The Sahitam Retreat is taking shape with the same care we bring to every health journey. Join the private preview list and we'll let you know when retreat experiences and reservations open.",
 }) {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);

@@ -1,3 +1,5 @@
+import { DownloadIcon } from "@/components/BrochureDownload";
+
 /**
  * Full-bleed hero for interior pages (Retreat, Clinic). Mirrors HeroSection's
  * treatment — background image, left-weighted legibility scrim, editorial
@@ -13,6 +15,7 @@ export default function PageHero({
   subtitle,
   featureLine, // optional short line under the subtitle (e.g. "A · B · C")
   cta, // optional { label, href }
+  secondaryCta, // optional { label, href, download? } — outline button; `download` (file name) saves a file
 }) {
   return (
     <section className="relative w-full min-h-[560px] md:h-[620px] overflow-hidden">
@@ -45,14 +48,26 @@ export default function PageHero({
             <p className="font-small text-bone/80 max-w-[520px]">{featureLine}</p>
           )}
 
-          {cta && (
-            <div className="pt-3">
-              <a
-                href={cta.href}
-                className="inline-flex items-center justify-center bg-olive text-bone font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-olive/90 focus-ring transition-transform active:scale-[0.98]"
-              >
-                {cta.label}
-              </a>
+          {(cta || secondaryCta) && (
+            <div className="pt-3 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              {cta && (
+                <a
+                  href={cta.href}
+                  className="inline-flex items-center justify-center bg-olive text-bone font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-olive/90 focus-ring transition-transform active:scale-[0.98]"
+                >
+                  {cta.label}
+                </a>
+              )}
+              {secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  download={secondaryCta.download}
+                  className="inline-flex items-center justify-center gap-2.5 border border-bone/70 text-bone font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-bone hover:text-deep-brown focus-ring transition-colors"
+                >
+                  {secondaryCta.download && <DownloadIcon />}
+                  {secondaryCta.label}
+                </a>
+              )}
             </div>
           )}
         </div>

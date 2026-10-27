@@ -34,9 +34,9 @@ const FIELD_BG = "bg-white";
 
 const TEAM_SIZES = ["1-20", "21-50", "51-100", "100+"];
 const INTERESTS = [
-  "Team Wellness Days",
-  "Executive Stress Programs",
-  "Corporate Retreat Packages",
+  "Team Wellness Programmes",
+  "Personalised Leadership Wellness",
+  "Sahitam Retreat",
   "Not sure yet",
 ];
 
@@ -109,11 +109,12 @@ export default function CorporateEnquiryForm() {
             Let&apos;s Talk
           </span>
           <h2 className="font-serif font-bold text-deep-brown text-4xl md:text-5xl leading-none tracking-tightest">
-            Enquire About Corporate Wellness
+            LET&apos;S BUILD A HEALTHIER ORGANISATION.
           </h2>
           <p className="font-body text-taupe">
-            Tell us about your team, and we&apos;ll get back to you with a
-            programme that fits.
+            Tell us about your organisation, your people and what you&apos;d like
+            to address. We&apos;ll work with you to design a programme around your
+            objectives.
           </p>
 
           <div className="mt-4 bg-beige border border-wood/15 rounded-brand p-6 sm:p-8 shadow-card">
