@@ -7,6 +7,7 @@ import CorporateFocusAreas from "@/components/CorporateFocusAreas";
 import BrochureDownload from "@/components/BrochureDownload";
 import CorporateEnquiryForm from "@/components/CorporateEnquiryForm";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export const metadata = pageMetadata({
   title: "Corporate Workplace Health & Wellbeing | Sa-Hitam Ayurveda",
@@ -84,23 +85,25 @@ export default function CorporatePage() {
       <Navbar solid />
 
       <main className="flex-1">
-        {/* §1 — Hero */}
-        <SplitHero
-          image="/images/corporate-hero.jpg"
-          imageAlt="Ayurvedic wellness session at the workplace"
-          eyebrow="For Organisations"
-          title="HEALTHIER PEOPLE. STRONGER ORGANISATIONS."
-          subtitle={[
-            "Employee health shapes energy, focus, engagement, productivity and long-term workforce resilience.",
-            "Sahitam helps organisations build healthier workplaces through preventive health education, health assessments and personalised wellbeing programmes.",
-          ]}
-          primaryCta={{ label: "Get in Touch", href: "#enquire" }}
-          secondaryCta={{
-            label: "Download Brochure",
-            href: BROCHURE_HREF,
-            download: "Sahitam-Corporate-Wellness-Brochure.pdf",
-          }}
-        />
+        {/* §1 — Hero (id is observed by FloatingWhatsApp) */}
+        <div id="corporate-hero">
+          <SplitHero
+            image="/images/corporate-hero.jpg"
+            imageAlt="Ayurvedic wellness session at the workplace"
+            eyebrow="For Organisations"
+            title="HEALTHIER PEOPLE. STRONGER ORGANISATIONS."
+            subtitle={[
+              "Employee health shapes energy, focus, engagement, productivity and long-term workforce resilience.",
+              "Sahitam helps organisations build healthier workplaces through preventive health education, health assessments and personalised wellbeing programmes.",
+            ]}
+            primaryCta={{ label: "Get in Touch", href: "#enquire" }}
+            secondaryCta={{
+              label: "Download Brochure",
+              href: BROCHURE_HREF,
+              download: "Sahitam-Corporate-Wellness-Brochure.pdf",
+            }}
+          />
+        </div>
 
         {/* §1b — Focus areas: Sleep & Mental Wellbeing · Spine, Joint & Muscle
             Care · Yoga, Diet & Lifestyle — each expands with "See more" */}
@@ -252,8 +255,18 @@ export default function CorporatePage() {
         <CorporateEnquiryForm />
       </main>
 
-      {/* §7 — Footer */}
-      <Footer />
+      {/* §7 — Footer. Olive bottom padding (footer colour) keeps the last
+          footer lines clear of the floating WhatsApp button at max scroll. */}
+      <div className="bg-olive pb-[calc(88px+env(safe-area-inset-bottom))]">
+        <Footer />
+      </div>
+
+      {/* Floating WhatsApp — hidden over the hero and the enquiry form */}
+      <FloatingWhatsApp
+        heroId="corporate-hero"
+        hideOnId="enquire"
+        message="Hi Sahitam, I'm enquiring about corporate wellness programmes for our organisation."
+      />
     </div>
   );
 }
