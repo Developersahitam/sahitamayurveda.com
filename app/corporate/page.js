@@ -98,7 +98,7 @@ export default function CorporatePage() {
             ]}
             primaryCta={{ label: "Get in Touch", href: "#enquire" }}
             secondaryCta={{
-              label: "Download Brochure",
+              label: "View Brochure",
               href: BROCHURE_HREF,
               download: "Sahitam-Corporate-Wellness-Brochure.pdf",
             }}
@@ -247,7 +247,7 @@ export default function CorporatePage() {
           fileName="Sahitam-Corporate-Wellness-Brochure.pdf"
           eyebrow="Corporate Brochure"
           heading="Share the full programme with your team."
-          body="Download our corporate wellness brochure — programme details, what's included and how we work with organisations."
+          body="Read our corporate wellness brochure — programme details, what's included and how we work with organisations."
           meta="PDF · 8 pages · 4 MB"
         />
 

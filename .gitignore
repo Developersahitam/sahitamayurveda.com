@@ -43,3 +43,6 @@ next-env.d.ts
 .idea/
 .vscode/
 *.swp
+
+# local backups
+/.wip-backup-*/

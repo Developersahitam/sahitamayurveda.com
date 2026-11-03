@@ -50,3 +50,10 @@ export async function POST(request) {
     return Response.json({ success: false, error: "Something went wrong. Please try again." }, { status: 500 });
   }
 }
+
+// DELETE — sign out of the doctor dashboard (clears the session cookie).
+export async function DELETE() {
+  const cookieStore = cookies();
+  cookieStore.set(SESSION_COOKIE_NAME, "", { path: "/", maxAge: 0 });
+  return Response.json({ success: true });
+}

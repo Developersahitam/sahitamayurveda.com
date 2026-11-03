@@ -31,7 +31,7 @@ export default function RetreatPage() {
           featureLine="A personalised retreat experience that brings together Ayurvedic care, nourishing food, movement, rest, education and time away from the demands of everyday life."
           cta={{ label: "Explore the Retreat", href: "#retreat-intro" }}
           secondaryCta={{
-            label: "Download Brochure",
+            label: "View Brochure",
             href: BROCHURE_HREF,
             download: "Sahitam-Ayurveda-Retreat-Brochure.pdf",
           }}

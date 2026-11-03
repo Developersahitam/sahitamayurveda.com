@@ -1,4 +1,4 @@
-import { DownloadIcon } from "@/components/BrochureDownload";
+import { ViewIcon } from "@/components/BrochureDownload";
 
 /**
  * Full-bleed hero for interior pages (Retreat, Clinic). Mirrors HeroSection's
@@ -16,7 +16,7 @@ export default function PageHero({
   subtitle,
   featureLine, // optional short line under the subtitle (e.g. "A · B · C")
   cta, // optional { label, href }
-  secondaryCta, // optional { label, href, download? } — outline button; `download` (file name) saves a file
+  secondaryCta, // optional { label, href, download? } — outline button; `download` marks a file (e.g. PDF) that opens in a new tab
 }) {
   return (
     <section className="relative w-full min-h-[560px] md:h-[620px] overflow-hidden">
@@ -63,10 +63,11 @@ export default function PageHero({
               {secondaryCta && (
                 <a
                   href={secondaryCta.href}
-                  download={secondaryCta.download}
+                  target={secondaryCta.download ? "_blank" : undefined}
+                  rel={secondaryCta.download ? "noopener noreferrer" : undefined}
                   className="inline-flex items-center justify-center gap-2.5 border border-bone/70 text-bone font-manrope font-bold text-sm md:text-base uppercase tracking-button px-8 py-4 rounded-[6px] hover:bg-bone hover:text-deep-brown focus-ring transition-colors"
                 >
-                  {secondaryCta.download && <DownloadIcon />}
+                  {secondaryCta.download && <ViewIcon />}
                   {secondaryCta.label}
                 </a>
               )}

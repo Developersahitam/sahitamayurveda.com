@@ -14,6 +14,7 @@ const navLinks = [
   { label: "Retreat", href: "/retreat" },
   { label: "Clinic", href: "/clinic" },
   { label: "Corporate", href: "/corporate" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
 
